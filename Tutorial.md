@@ -116,8 +116,14 @@ To have direct access to user you have 3 methods
 
  * Get photos from a user
 ```python
->>> photos,resp_infos = user.getPhotos()       # if authenticated
->>> photos,resp_infos = user.getPublicPhotos() # otherwise
+>>> photos = user.getPhotos()       # if authenticated
+>>> photos = user.getPublicPhotos() # otherwise
+```
+Some information about the response from the server, e.g. pagination information, is available in the `info` attribute of the `photos` list:
+```python
+>>> print photos.info.pages # the number of available pages of results
+>>> print photos.info.page  # the current page number
+>>> print photos.info.total # total number of photos
 ```
  * Download a photo 
 ```python
