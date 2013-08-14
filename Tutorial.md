@@ -7,6 +7,7 @@ This document tries to show some basic usage of flickr_api.
 Any application using the Flickr API needs to have a api key and a secret key. Both are provided by Flickr. Please refer to the Flickr instructions to learn how to get thoses keys.
 
 To be able to use these keys in your application you have two ways:
+
 1. Set the key information using the `set_keys` function. so any application using this API should start with something like:
 ```python
 import flickr_api
@@ -95,10 +96,11 @@ Here is an example of method call:
 </rsp>
 ```
 
-# Object Oriented interface usage =
+# Object Oriented interface usage
 ## Retrieving a user
 
-To have direct access to user you have 3 methods
+To have direct access to user you have 3 methods:
+
 1. by username
 ```python
 >>> user = flickr_api.Person.findByUsername(username)
