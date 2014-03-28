@@ -103,7 +103,7 @@ To have direct access to user you have 3 methods:
 
 1. by username
 ```python
->>> user = flickr_api.Person.findByUsername(username)
+>>> user = flickr_api.Person.findByUserName(username)
 ```
 2. by email
 ```python
