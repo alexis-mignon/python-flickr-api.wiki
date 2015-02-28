@@ -13,6 +13,7 @@ To be able to use these keys in your application you have two ways:
 import flickr_api
 flickr_api.set_keys(api_key = 'my_api_key', api_secret = 'my_secret')
 ```
+
 2. provide a flickr_keys.py setting module with the keys information. It should look like:
 ```python
 API_KEY =  'my_api_key'
