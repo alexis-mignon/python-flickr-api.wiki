@@ -146,6 +146,14 @@ Some information about the response from the server, e.g. pagination information
 >>> comments = photo.getComments()
 >>> for comment in comments : print comment.text
 ```
+ * Walking through search results
+
+Results returned by Flickr may be paginated. Pages can usually be dealt with using the ``page`` and ``per_page`` arguments. However to avoid having to deal with pages manually, the Walker object exists:
+```python
+w = Walker(Photo.search, tags="animals")
+for photo in w:
+    print photo.title
+```
 
 ## Managing Photosets (aka Albums)
  * Get the photosets of a user
