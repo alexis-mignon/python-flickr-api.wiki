@@ -133,9 +133,28 @@ Some information about the response from the server, e.g. pagination information
 >>> p.save(filename, size_label = 'Medium 640') # downloading the photo file
 ```
  * Upload a photo
+In the simplest case, you simply need to provide the path to the file and the title:
 ```python
 >>> flickr_api.upload(photo_file = "path_to_the_photo_file", title = "My title")
 ```
+You can also directly provide a file-like object using the `photo_file_data` argument.
+For instance you can upload an image from a URL using:
+
+```python
+>>> import urllib
+>>> URL = "the url to the image"
+>>> filehandler = urllib.urlopen(URL)
+>>> flickr_api.upload(photo_file = "some file name", title = "My title", photo_file_data=filehandler)
+```
+
+Or if the you've generated the image data by any another way:
+
+```python
+>>> from StringIO import StringIO
+>>> filehandler = StringIO(image_data)
+>>> flickr_api.upload(photo_file = "some file name", title = "My title", photo_file_data=filehandler)
+```
+
  * Add/Delete a comment
 ```python
 >>> comment = photo.addComment(comment_text = "A comment") # adding a comment
