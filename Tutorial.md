@@ -4,7 +4,7 @@ This document tries to show some basic usage of flickr_api.
 
 # Flickr keys
 
-Any application using the Flickr API needs to have a api key and a secret key. Both are provided by Flickr. Please refer to the Flickr instructions to learn how to get thoses keys.
+Any application using the Flickr API needs to have an API key and a secret key. Both are provided by Flickr. Please refer to the Flickr instructions to learn how to get those keys.
 
 To be able to use these keys in your application you have two ways:
 
@@ -23,9 +23,9 @@ This module should be located in your `flickr_api` directory or available from y
 
 # Authentication
 
-If your application needs to modify data or to access non public material, it will require an authentication token. The `AuthHandler` object is designed to deal with the authentication process.
+If your application needs to modify data or to access non-public material, it will require an authentication token. The `AuthHandler` object is designed to deal with the authentication process.
 
-To get an authentication token, the `AuthHandler` will ask an authorisation request. It will then provide an url at which the user should be redirected so he can grant the required permissions. At the end of the authorisation process a verifier code will be provided. This code must be given to the `AuthHandler` object which will then be able to get the authentication token.
+To get an authentication token, the `AuthHandler` will ask an authorisation request. It will then provide an URL at which the user should be redirected so he can grant the required permissions. At the end of the authorisation process, a verifier code will be provided. This code must be given to the `AuthHandler` object which will then be able to get the authentication token.
 
 Here is an example of how to get this authentication token.
 
@@ -37,23 +37,23 @@ Here is an example of how to get this authentication token.
 >>> print url
 ```
 
-At this time you should copy and paste the printed url in your favorite web browser. Login to Flickr if it is needed and accept the requested permissions.
-You will be redirected to an xml page in which there is a `oauth_verifier` tag. The content of this tag is the verifier that needs to be given to the AuthHandler.
+At this time you should copy and paste the printed URL in your favorite web browser. Login to Flickr if it is needed and accept the requested permissions.
+You will be redirected to an XML page in which there is an `oauth_verifier` tag. The content of this tag is the verifier that needs to be given to the AuthHandler.
 
-Note that the url you you are redirected to after you have successfully granted the permissions is called the "callback" url. The xml page you have seen corresponds to the default callback url. Within a web application you are supposed to redirect the user to Flickr for the authorisation process. Once it is completed you would like the user to be redirected to a url on your own website which will read automatically the verifier code in the query part of the url. This can be done through the "callback" argument of the `AuthHandler` constructor. In this case you will want to replace the second line above by something like:
+Note that the URL you are redirected to after you have successfully granted the permissions is called the "callback" URL. The XML page you have seen corresponds to the default callback url. Within a web application, you are supposed to redirect the user to Flickr for the authorisation process. Once it is completed you would like the user to be redirected to a URL on your own website which will read automatically the verifier code in the query part of the URL. This can be done through the "callback" argument of the `AuthHandler` constructor. In this case, you will want to replace the second line above by something like:
 
 ```python
 a = flickr_api.auth.AuthHandler(callback = "http://www.mysite.com/get_verifier/")
 ```
 
-Let's come back to our example. In the xml page, copy the content of the `oauth_verifier` tag and give it to the `AuthHandler` object.
+Let's come back to our example. In the XML page, copy the content of the `oauth_verifier` tag and give it to the `AuthHandler` object.
 
 ```python
 >>> a.set_verifier("the verifier code")
 >>> flickr_api.set_auth_handler(a) # set the AuthHandler for the session
 ```
 
-That's it! You are ready to play with your account. The authorisation process is supposed to be done only once so you might want to save the Authentication token:
+That's it! You are ready to play with your account. The authorisation process is supposed to be done only once so you might want to save the Authentication Token:
 ```python
 >>> a.save(filename)
 ```
@@ -62,16 +62,16 @@ Next time you want to access your account you just need to reload it:
 >>> a = flickr_api.auth.AuthHandler.load(filename)
 >>> flickr_api.set_auth_handler(a)
 ```
-Actually there is a shortcut for that:
+Actually, there is a shortcut for that:
 ```python
 >>> flickr_api.set_auth_handler(filename)
 ```
 
 # Direct API methods calls
 
-You can access the flickr api in two different ways the first one directly calls the api methods with a syntax close to the one that you will find on the api documentation on Flickr's site.
+You can access the Flickr API in two different ways. The first one directly calls the API methods with a syntax close to the one that you will find within Flickr's official API documentation.
 
-The answers are xml strings or JSON strings and you will have to parse them yourself. This method is recommended for experimented users only. For other users please refer to the Object Oriented api.
+The answers are XML strings or JSON strings and you will have to parse them yourself. This method is recommended for experimented users only. For other users please refer to the Object Oriented API.
 
 Here is an example of method call:
 ```python
@@ -167,7 +167,7 @@ Or if the you've generated the image data by any another way:
 ```
  * Walking through search results
 
-Results returned by Flickr may be paginated. Pages can usually be dealt with using the ``page`` and ``per_page`` arguments. However to avoid having to deal with pages manually, the Walker object exists:
+Results returned by Flickr may be paginated. Pages can usually be dealt with using the ``page`` and ``per_page`` arguments. However, to avoid having to deal with pages manually, the Walker object exists:
 ```python
 w = Walker(Photo.search, tags="animals")
 for photo in w:
@@ -214,7 +214,7 @@ from flickr_api.cache import SimpleCache
 flickr_api.enable_cache(SimpleCache(timeout = 300,max_entries = 10)
 ```
 
-The code for caching comes from the Stuvel's python api. It should then be compliant with Django caching system.
+The code for caching comes from the Stuvel's python API. It should then be compliant with Django caching system.
 
 ```python
 import flickr_api
