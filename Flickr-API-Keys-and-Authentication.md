@@ -6,6 +6,8 @@ To use the [Flickr API](https://www.flickr.com/services/api/), you will need:
 * an **API key**, and;
 * a **secret key**
 
+## API Keys
+
 To retrieve the necessary keys, refer to the [Flickr instructions](https://www.flickr.com/services/api/keys)
 
 *flickr_api* provides two ways to use the keys within your application:
