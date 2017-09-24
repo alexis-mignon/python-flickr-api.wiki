@@ -1,6 +1,6 @@
 # API Reference
 
-Using **flickr_api**, you can access the Flickr API in two different ways.
+Using **flickr_api**, you can access the [Flickr API](https://www.flickr.com/services/api/) in two different ways.
 
 ## Direct API methods calls
 
