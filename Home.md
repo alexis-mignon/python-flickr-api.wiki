@@ -1,5 +1,3 @@
-# python-flickr-api wiki
-
 Welcome to the python-flickr-api wiki!
 
 ## Getting Started
