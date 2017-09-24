@@ -121,6 +121,8 @@ for photo in w:
 ```python
 >>> photoset = flickr_api.Photoset.create(title = "The title of the photoset", primary_photo = cover_photo)
 ```
+Note: cover_photo is an instance of `Photo()` (see #77)
+
  * Delete a photoset
 ```python
 >>> photoset.delete()
