@@ -72,8 +72,8 @@ Next time you want to access your account you just need to reload it:
 >>> flickr_api.set_auth_handler(filename)
 ```
 
-So, _finally_, your application code might look something like this:
-```
+*Finally*, your application code might look something like this:
+```python
 flickr.set_keys(api_key="YOUR_API_KEY",
                 api_secret="YOUR_SECRET_KEY") # not this line if you store these details in flickr_keys.py
 flickr.set_auth_handler(".auth.txt") # or whatever you save your auth file as
