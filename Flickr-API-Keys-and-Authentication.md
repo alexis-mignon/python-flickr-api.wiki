@@ -36,9 +36,9 @@ To get an authentication token, the `AuthHandler` will ask an authorisation requ
 
 Here is the simplest recipe for getting an authentication token.
 
-1. Perform the following steps in a Python interpretter:
+1. Set the API Keys using one of the methods above. Then, perform the following steps in a Python interpretter:
+
 ```python
->>> import flickr_api
 >>> a = flickr_api.auth.AuthHandler() # creates a new AuthHandler object
 >>> perms = "read" # set the required permissions
 >>> url = a.get_authorization_url(perms)
