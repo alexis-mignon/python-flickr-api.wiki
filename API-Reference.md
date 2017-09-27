@@ -75,6 +75,8 @@ In the simplest case, you simply need to provide the path to the file and the ti
 ```python
 >>> flickr_api.upload(photo_file = "path_to_the_photo_file", title = "My title")
 ```
+Note: If you want to set the photo to _private_, make sure you set `is_public="0"` (note the number string!)
+
 You can also directly provide a file-like object using the `photo_file_data` argument.
 For instance you can upload an image from a URL using:
 
